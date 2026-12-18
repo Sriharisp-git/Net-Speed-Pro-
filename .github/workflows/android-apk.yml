@@ -15,24 +15,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - - uses: actions/checkout@v4
-- uses: actions/setup-java@v5
-  with:
-    distribution: temurin
-    java-version: '17' # AGP / Gradle 9.9.4-ku 21 vendumaanaal adhai podunga
-- uses: gradle/actions/setup-gradle@v5
-- name: Assemble Debug APK
-  run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Grant execute permission for gradlew
+        working-directory: android
+        run: chmod +x gradlew
 
       - name: Build APK
         working-directory: android
-        run: gradle --no-daemon :app:assembleDebug
+        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
+          name: NET-SPEED-PRO-debug-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           name: NET-SPEED-PRO-debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
