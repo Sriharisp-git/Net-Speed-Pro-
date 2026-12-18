@@ -21,12 +21,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Setup Gradle CLI
         uses: gradle/actions/setup-gradle@v5
 
-      - name: Grant execute permission for gradlew
+      - name: Generate Gradle Wrapper if missing
         working-directory: android
-        run: chmod +x gradlew
+        run: |
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.9 --distribution-type bin
+          fi
+          chmod +x gradlew
 
       - name: Build APK
         working-directory: android
